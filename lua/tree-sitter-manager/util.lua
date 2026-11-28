@@ -114,6 +114,13 @@ function M.is_only_query(lang)
 end
 
 ---@param lang string
+---@return boolean
+function M.skip_symlink(lang)
+    local info = M.get_repo_info(lang)
+    return not info or info.queries ~= nil
+end
+
+---@param lang string
 function M.not_only_query(lang)
     return not M.is_only_query(lang)
 end
