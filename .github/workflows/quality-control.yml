@@ -64,7 +64,7 @@ jobs:
       - name: Setup tree-sitter
         uses: tree-sitter/setup-action@v2
         with:
-          install-lib: false
+          install-lib: true
 
       - name: Run tests
         run: make test ${{ join(github.event.pull_request.labels.*.name, ' ') }}

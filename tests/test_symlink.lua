@@ -1,4 +1,20 @@
 local languages = languages or { "tsv", "tsx" }
+---@type string[]
+local symlink_test_languages = vim.iter(languages)
+    :filter(function(lang)
+        return not util.skip_symlink(lang)
+    end)
+    :flatten()
+    :totable()
+
+local function get_languages()
+    if #symlink_test_languages == 0 then
+        return { "tsv", "tsx" }
+    end
+    return symlink_test_languages
+end
+
+languages = get_languages()
 
 local T = new_set({
     hooks = {

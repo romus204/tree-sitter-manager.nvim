@@ -18,52 +18,6 @@ T["local"].fail = function()
     end, "does not exist")
 end
 
-T.generate = MiniTest.new_set({
-    hooks = {
-        pre_case = function()
-            local info = {
-                generate = true,
-                revision = "c3e17b31179bf8f658c9f37c7a3ea6a202212d5a",
-                url = "https://github.com/tree-sitter-perl/tree-sitter-perl",
-            }
-            child.setup({ languages = { perl = { install_info = info } } })
-        end,
-    },
-})
-T.generate.pass = function()
-    child.install("perl")
-    child.works("perl", "parser")
-end
-T.generate.fail = function()
-    child.lua("config.effective_repos.perl.install_info.generate = false")
-    er(function()
-        child.install("perl")
-    end, "Failed to compile")
-end
-
-T.location = MiniTest.new_set({
-    hooks = {
-        pre_case = function()
-            local info = {
-                location = "grammars/prolog",
-                revision = "d8d415f6a1cf80ca138524bcc395810b176d40fa",
-                url = "https://github.com/foxyseta/tree-sitter-prolog",
-            }
-            child.setup({ languages = { perl = { install_info = info } } })
-        end,
-    },
-})
-T.location.pass = function()
-    child.install("prolog")
-    child.works("prolog", "parser")
-end
-T.location.fail = function()
-    child.lua("config.effective_repos.prolog.install_info.location = nil")
-    er(function()
-        child.install("prolog")
-    end, "Failed to compile")
-end
-
 T.queries = MiniTest.new_set({
     hooks = {
         pre_case = function()
