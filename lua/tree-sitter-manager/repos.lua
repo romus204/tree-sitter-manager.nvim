@@ -1385,6 +1385,12 @@ return {
         },
         tier = 2,
     },
+    org = {
+        install_info = {
+            revision = '219c0b27fdb2c0aeb43841f23f03d6f54657f288',
+            url = 'https://github.com/nvim-orgmode/tree-sitter-org',
+        }
+    },
     pascal = {
         install_info = {
             revision = "576a5c2d1817ae4737e7159e72052eba9f0c6d82",
